@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulusal Dijital Hizmet Portalı - Demo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:'Source Serif 4',serif;background:#eef1f5;}
+.topbar{background:#c8102e;color:white;text-align:center;padding:6px;font-size:13px;}
+header{background:#1f3c88;color:white;text-align:center;padding:15px;font-weight:700;}
+.nav{background:#163172;text-align:center;padding:10px;}
+.nav button{margin:5px;padding:8px 15px;background:#1f3c88;color:white;border:none;border-radius:5px;}
+.container{max-width:1000px;margin:30px auto;background:white;padding:30px;border-radius:8px;box-shadow:0 8px 25px rgba(0,0,0,0.08);}
+input,select{width:100%;padding:10px;margin-bottom:15px;border:1px solid #ccc;border-radius:5px;}
+button.action{width:100%;padding:12px;background:#1f3c88;color:white;border:none;border-radius:5px;}
+.result{margin-top:20px;padding:20px;background:#f4f6fa;border-left:6px solid #1f3c88;}
+.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<div class="topbar">T.C. Dijital Hizmet Portalı - DEMO SİSTEM</div>
+<header>ULUSAL PARSEL & KİMLİK SORGULAMA SİSTEMİ</header>
+
+<div class="nav">
+<button onclick="showSection('tc')">TC ile Sorgu</button>
+<button onclick="showSection('parsel')">Ada Parsel Sorgu</button>
+</div>
+
+<div class="container">
+
+<!-- TC SORGULAMA -->
+<div id="tc" class="section">
+<h2>Kimlik Bilgisi Sorgulama</h2>
+<input type="number" id="tcInput" placeholder="T.C. Kimlik No Giriniz">
+<button class="action" onclick="tcSorgula()">SORGULA</button>
+<div id="tcResult" class="result hidden"></div>
+</div>
+
+<!-- PARSEL SORGULAMA -->
+<div id="parsel" class="section hidden">
+<h2>Ada Parsel Sorgulama</h2>
+<select id="sehir">
+<option>İstanbul</option>
+<option>Ankara</option>
+<option>İzmir</option>
+<option>Bursa</option>
+<option>Antalya</option>
+</select>
+<input type="text" placeholder="İlçe">
+<input type="number" placeholder="Ada">
+<input type="number" placeholder="Parsel">
+<button class="action" onclick="parselSorgula()">SORGULA</button>
+<div id="parselResult" class="result hidden"></div>
+</div>
+
+</div>
+
+<script>
+
+function showSection(id){
+document.getElementById("tc").classList.add("hidden");
+document.getElementById("parsel").classList.add("hidden");
+document.getElementById(id).classList.remove("hidden");
+}
+
+function randomSec(arr){
+return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function randomTC(){
+let tc="";
+for(let i=0;i<11;i++){
+tc+=Math.floor(Math.random()*10);
+}
+return tc;
+}
+
+function randomAd(){
+let adlar=["Ahmet","Mehmet","Ayşe","Fatma","Emre","Zeynep","Can","Elif"];
+let soyadlar=["Yılmaz","Demir","Kaya","Şahin","Çelik","Arslan"];
+return randomSec(adlar)+" "+randomSec(soyadlar);
+}
+
+function tcSorgula(){
+let adSoyad=randomAd();
+let dogumYil=1970+Math.floor(Math.random()*30);
+let sehir=randomSec(["İstanbul","Ankara","İzmir","Bursa","Antalya"]);
+let sonuc=document.getElementById("tcResult");
+
+sonuc.innerHTML=`
+<h3>Kişi Bilgileri</h3>
+<strong>Ad Soyad:</strong> ${adSoyad}<br>
+<strong>T.C. Kimlik No:</strong> ${randomTC()}<br>
+<strong>Doğum Yılı:</strong> ${dogumYil}<br>
+<strong>Nüfus Kayıt Yeri:</strong> ${sehir}<br>
+<strong>Sistem Durumu:</strong> Aktif Kayıt
+`;
+
+sonuc.classList.remove("hidden");
+}
+
+function parselSorgula(){
+let sehir=document.getElementById("sehir").value;
+let alan=300+Math.floor(Math.random()*1200);
+let nitelik=randomSec(["Arsa","Tarla","Konut","Bahçe"]);
+let adSoyad=randomAd();
+
+let sonuc=document.getElementById("parselResult");
+
+sonuc.innerHTML=`
+<h3>Parsel Bilgileri</h3>
+<strong>Şehir:</strong> ${sehir}<br>
+<strong>Parsel Alanı:</strong> ${alan} m²<br>
+<strong>Nitelik:</strong> ${nitelik}<br>
+<strong>Malik:</strong> ${adSoyad}<br>
+<strong>Malik T.C.:</strong> ${randomTC()}<br>
+<strong>Kayıt Tarihi:</strong> ${new Date().toLocaleDateString()}
+`;
+
+sonuc.classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
